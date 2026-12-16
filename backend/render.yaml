@@ -1,0 +1,38 @@
+# Render Blueprint: one web service + one free PostgreSQL database.
+# Render > New > Blueprint > this repository, blueprint path backend/render.yaml. Render asks for the values marked sync: false.
+databases:
+  - name: invoice-matching-db
+    plan: free            # 1 GB, no backups, expires 30 days after creation
+    databaseName: invoices
+    user: invoices
+
+services:
+  - type: web
+    name: invoice-matching
+    runtime: python
+    plan: free
+    autoDeploy: true      # every push to the connected branch is deployed
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health   # fails if the database does not answer
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        fromDatabase:
+          name: invoice-matching-db
+          property: connectionString
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_MODEL
+        sync: false
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: INTAKE_PASSWORD
+        sync: false
+      - key: ANALYST_PASSWORD
+        sync: false
+      - key: MANAGER_PASSWORD
+        sync: false
+      - key: APP_USERS          # optional named users: name:role:password,... (may be left empty)
+        sync: false

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice review</title>
+  <style>
+    :root { color-scheme: light; font: 15px/1.5 system-ui, sans-serif; color: #182230; background: #f4f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem max(1rem, calc((100% - 1100px) / 2)); background: #fff; border-bottom: 1px solid #d9dee5; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2, h3 { margin-top: 0; }
+    #invoice-detail h3 { margin-top: 1.5rem; }
+    #invoice-detail button { margin-right: .5rem; }
+    details { margin: .5rem 0; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    h2 { font-size: 1.1rem; }
+    section, .panel { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: minmax(250px, 0.9fr) minmax(400px, 1.4fr); gap: 1rem; }
+    label { display: block; font-weight: 600; margin: .65rem 0 .25rem; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; border: 1px solid #b7c0cc; border-radius: 5px; padding: .55rem; }
+    textarea { min-height: 180px; font-family: ui-monospace, monospace; font-size: .85rem; }
+    button { border: 0; border-radius: 5px; background: #155eef; color: white; padding: .55rem .85rem; cursor: pointer; margin-top: .75rem; }
+    button.secondary { background: #475467; }
+    .muted { color: #667085; }
+    .error { color: #b42318; white-space: pre-wrap; }
+    .ok { color: #067647; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .55rem; border-bottom: 1px solid #eaecf0; }
+    tr[data-id] { cursor: pointer; }
+    tr[data-id]:hover { background: #f2f4f7; }
+    pre { overflow: auto; white-space: pre-wrap; word-break: break-word; background: #f8fafc; border-radius: 5px; padding: .65rem; }
+    [hidden] { display: none !important; }
+    textarea.short { min-height: 80px; font-family: inherit; font-size: inherit; }
+    .toolbar { display: flex; gap: .5rem; align-items: flex-end; }
+    .toolbar select { width: auto; flex: 1; }
+    .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #eaecf0; color: #344054; white-space: nowrap; }
+    .status-auto_pay, .status-approved { background: #dcfae6; color: #067647; }
+    .status-rejected, .status-extraction_failed { background: #fee4e2; color: #b42318; }
+    .status-held_for_review, .status-pending_manager_approval, .status-credit_note_requested { background: #fef0c7; color: #93370d; }
+    .document { width: 100%; height: 520px; border: 1px solid #d9dee5; border-radius: 5px; margin-top: .75rem; }
+    img.document { height: auto; }
+    code { background: #f2f4f7; padding: 0 .25rem; border-radius: 3px; }
+    .grid > * { min-width: 0; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { padding: 1rem; } main { margin-top: 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Supplier invoices</h1>
+    <div><span id="identity" class="muted"></span> <button id="logout" class="secondary" hidden>Sign out</button></div>
+  </header>
+  <main>
+    <section id="login-panel">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label for="username">User name</label>
+        <input id="username" required autocomplete="username" placeholder="intake, analyst, manager or your own user">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <button>Continue</button>
+      </form>
+      <p id="login-error" class="error"></p>
+    </section>
+    <div id="workspace" hidden>
+      <section id="upload-panel">
+        <h2>Upload invoice</h2>
+        <form id="upload-form">
+          <input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+          <button>Upload and evaluate</button>
+        </form>
+        <p id="upload-message" class="muted"></p>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>Invoices</h2>
+          <div class="toolbar">
+            <select id="status-filter" aria-label="Filter by status" hidden>
+              <option value="">All invoices</option>
+              <option value="held_for_review">Held for review</option>
+              <option value="pending_manager_approval">Waiting for manager</option>
+              <option value="auto_pay">Auto-Pay</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="credit_note_requested">Credit note requested</option>
+              <option value="extraction_failed">Could not be read</option>
+              <option value="not_invoice">Not an invoice</option>
+            </select>
+            <button id="refresh" class="secondary">Refresh</button>
+          </div>
+          <div class="scroll">
+            <table><thead><tr><th>ID</th><th>Invoice</th><th>Status</th></tr></thead><tbody id="invoice-rows"></tbody></table>
+          </div>
+        </section>
+        <section id="invoice-panel">
+          <h2>Invoice details</h2>
+          <p id="empty-detail" class="muted">Choose an invoice to review it.</p>
+          <div id="invoice-detail" hidden></div>
+        </section>
+      </div>
+      <section id="rules-panel" hidden>
+        <h2>Rule parameters</h2>
+        <form id="rules-form">
+          <label for="tolerance">Price tolerance (fraction, e.g. 0.03 = 3%)</label>
+          <input id="tolerance" type="number" min="0" step="0.001" required>
+          <label for="approval-limit">Analyst approval limit</label>
+          <input id="approval-limit" type="number" min="0" step="0.01" required>
+          <button>Save parameters</button>
+        </form>
+        <p id="rules-message" class="muted"></p>
+        <h3>Change history</h3>
+        <div id="rules-history" class="muted"></div>
+      </section>
+      <p id="app-error" class="error"></p>
+    </div>
+  </main>
+  <script>
+    let authorization = "";
+    let currentUser = null;
+    let selectedInvoiceId = null;
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+
+    async function api(path, options = {}) {
+      const headers = new Headers(options.headers || {});
+      headers.set("Authorization", authorization);
+      if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type", "application/json");
+      const response = await fetch(path, { ...options, headers });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+      return data;
+    }
+
+    function showError(message) {
+      $("app-error").textContent = message || "";
+    }
+
+    async function startApp() {
+      currentUser = await api("/auth/me");
+      $("login-panel").hidden = true;
+      $("workspace").hidden = false;
+      $("logout").hidden = false;
+      $("identity").textContent = `${currentUser.username} (${currentUser.role})`;
+      $("rules-panel").hidden = currentUser.role !== "manager";
+      $("upload-panel").hidden = currentUser.role !== "intake";
+      $("status-filter").hidden = currentUser.role === "intake";
+      if (currentUser.role === "analyst") $("status-filter").value = "held_for_review";
+      if (currentUser.role === "manager") $("status-filter").value = "pending_manager_approval";
+      await loadInvoices();
+      if (currentUser.role === "manager") await loadRules();
+    }
+
+    async function loadInvoices() {
+      const filter = $("status-filter").value;
+      const invoices = await api(filter ? `/invoices?status=${encodeURIComponent(filter)}` : "/invoices");
+      $("invoice-rows").innerHTML = invoices.length ? invoices.map((invoice) => `
+        <tr data-id="${invoice.id}">
+          <td>${invoice.id}</td><td>${escapeHTML(invoice.invoice_number || invoice.file_name)}</td>
+          <td><span class="badge status-${escapeHTML(invoice.status)}">${escapeHTML(statusLabel(invoice.status))}</span></td>
+        </tr>`).join("") : '<tr><td colspan="3" class="muted">No invoices.</td></tr>';
+      $("invoice-rows").querySelectorAll("tr[data-id]").forEach((row) => {
+        row.addEventListener("click", () => openInvoice(Number(row.dataset.id)));
+      });
+    }
+
+    const STATUS_LABELS = {
+      received: "Received", extraction_failed: "Could not be read", not_invoice: "Not an invoice",
+      auto_pay: "Auto-Pay", rejected: "Rejected", held_for_review: "Held for review",
+      pending_manager_approval: "Waiting for manager", approved: "Approved",
+      credit_note_requested: "Credit note requested"
+    };
+    const ACTION_LABELS = {
+      approve: "Approved", reject: "Rejected", request_credit_note: "Credit note requested"
+    };
+    const statusLabel = (status) => STATUS_LABELS[status] || status;
+    const when = (iso) => new Date(iso).toLocaleString();
+    const isStaff = () => currentUser && currentUser.role !== "intake";
+    let documentUrl = null;
+
+    function linesTable(invoice) {
+      if (!invoice.lines.length) return "<p class=\"muted\">No lines were read.</p>";
+      const rows = invoice.lines.map((line, index) => `
+        <tr><td>${index + 1}</td><td>${escapeHTML(line.description)}</td><td>${escapeHTML(line.quantity)}</td>
+        <td>${escapeHTML(line.unit_price)}</td><td>${escapeHTML(line.line_total)}</td>
+        <td>${escapeHTML(line.po_line_reference ?? "")}</td><td>${escapeHTML(line.item_code ?? "")}</td></tr>`).join("");
+      return `<div class="scroll"><table><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th>
+        <th>Line total</th><th>PO line</th><th>Item code</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p>${escapeHTML(invoice.supplier_name)} · tax ID ${escapeHTML(invoice.supplier_tax_id)} ·
+        ${escapeHTML(invoice.invoice_date)} · PO ${escapeHTML(invoice.po_references.join(", "))} ·
+        subtotal ${escapeHTML(invoice.subtotal)} + tax ${escapeHTML(invoice.tax_amount)} =
+        <strong>${escapeHTML(invoice.total_amount)} ${escapeHTML(invoice.currency)}</strong></p>`;
+    }
+
+    async function openInvoice(id) {
+      selectedInvoiceId = id;
+      const invoice = await api(`/invoices/${id}`);
+      $("empty-detail").hidden = true;
+      const list = (items) => `<ul>${items.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+      const explanation = invoice.explanation.length ? list(invoice.explanation) : "";
+      const decision = invoice.decision ? `
+        <div class="panel"><strong>${escapeHTML(ACTION_LABELS[invoice.decision.action] || invoice.decision.action)}</strong>
+        by ${escapeHTML(invoice.decision.decided_by)} on ${escapeHTML(when(invoice.decision.decided_at))}
+        <p>“${escapeHTML(invoice.decision.comment)}”</p></div>` : "";
+      const pending = invoice.pending_action
+        ? `<p class="panel"><strong>Manager approval requested</strong> by the analyst (${escapeHTML(invoice.pending_action)}).</p>` : "";
+      const returned = invoice.returned_by_manager ? `
+        <div class="panel"><strong>Returned for review</strong> by ${escapeHTML(invoice.returned_by_manager.decided_by)}
+        on ${escapeHTML(when(invoice.returned_by_manager.decided_at))}
+        <p>“${escapeHTML(invoice.returned_by_manager.comment)}”</p></div>` : "";
+      const waitingForManager = invoice.status === "pending_manager_approval" && currentUser.role !== "manager";
+      const finalDecision = invoice.decision && ["approved", "rejected"].includes(invoice.status);
+      const lockedForAnalyst = finalDecision && currentUser.role !== "manager";
+      const documentButton = invoice.has_document
+        ? `<button id="show-document" class="secondary">Show original document</button><div id="document-view"></div>` : "";
+
+      let staffTools = "";
+      if (isStaff()) {
+        const technical = invoice.reasons.length
+          ? list(invoice.reasons.map((reason) => `${reason.code}: ${reason.message}`))
+          : "<p class=\"muted\">No automatic rule issues.</p>";
+        const returnOption = currentUser.role === "manager" && invoice.status === "pending_manager_approval"
+          ? '<option value="return_to_review">Return to analyst for review</option>' : "";
+        staffTools = `
+          <h3>Rule engine reasons</h3>${technical}
+          ${invoice.extracted ? `<h3>Extracted data</h3>${linesTable(invoice.extracted)}
+          <details><summary>Correct extracted data (JSON)</summary>
+            <p class="muted">To confirm an uncertain line match, set its <code>po_line_reference</code>.
+            Corrections are possible only before a person has decided.</p>
+            <textarea id="extracted-json" aria-label="Extracted invoice JSON"></textarea>
+            <button id="save-correction" class="secondary">Save correction and re-evaluate</button>
+          </details>
+          <button id="re-evaluate" class="secondary">Re-evaluate with current parameters</button>` : ""}
+          <h3>${finalDecision && !lockedForAnalyst ? "Change the final decision (manager)" : "Human decision"}</h3>
+          ${lockedForAnalyst ? '<p class="muted">A final decision is recorded. Only an AP manager can change it.</p>' :
+            waitingForManager ? '<p class="muted">Only an AP manager can decide while the approval request is open.</p>' : `
+          <label for="decision-action">Action</label>
+          <select id="decision-action">
+            <option value="approve">Approve</option><option value="reject">Reject</option>
+            <option value="request_credit_note">Request credit note</option>${returnOption}
+          </select>
+          <label for="decision-comment">Comment (required)</label>
+          <textarea id="decision-comment" class="short" required></textarea>
+          <button id="submit-decision">Record decision</button>`}
+          <h3>Audit trail</h3><div id="audit-events"></div>
+          <details><summary>Model output</summary><div id="model-runs"></div></details>`;
+      }
+
+      $("invoice-detail").innerHTML = `
+        <p><strong>${escapeHTML(invoice.invoice_number || invoice.file_name)}</strong>
+          <span class="badge status-${escapeHTML(invoice.status)}">${escapeHTML(statusLabel(invoice.status))}</span></p>
+        <p>${escapeHTML(invoice.status_text)}</p>
+        ${explanation}${decision}${pending}${returned}${documentButton}${staffTools}`;
+      $("invoice-detail").hidden = false;
+      if (invoice.has_document) $("show-document").addEventListener("click", () => showDocument(id));
+      if (isStaff()) {
+        if (invoice.extracted) {
+          $("extracted-json").value = JSON.stringify(invoice.extracted, null, 2);
+          $("save-correction").addEventListener("click", saveCorrection);
+          $("re-evaluate").addEventListener("click", reEvaluate);
+        }
+        if (!waitingForManager && !lockedForAnalyst) $("submit-decision").addEventListener("click", submitDecision);
+        await Promise.all([loadAudit(id), loadModelRuns(id)]);
+      }
+      showError("");
+    }
+
+    async function showDocument(id) {
+      try {
+        const response = await fetch(`/invoices/${id}/document`, { headers: { Authorization: authorization } });
+        if (!response.ok) throw new Error(`Could not load the document (${response.status})`);
+        const blob = await response.blob();
+        if (documentUrl) URL.revokeObjectURL(documentUrl);
+        documentUrl = URL.createObjectURL(blob);
+        $("document-view").innerHTML = blob.type.startsWith("image/")
+          ? `<img class="document" src="${documentUrl}" alt="Original invoice">`
+          : `<iframe class="document" src="${documentUrl}" title="Original invoice"></iframe>`;
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    async function loadModelRuns(id) {
+      const runs = await api(`/invoices/${id}/extraction-runs`);
+      $("model-runs").innerHTML = runs.length ? runs.map((run) => `
+        <p class="muted">${escapeHTML(when(run.created_at))}
+        ${run.usage ? `· ${escapeHTML(run.usage.total_tokens)} tokens` : ""}</p>
+        <pre>${escapeHTML(run.error || run.raw_output)}</pre>`).join("") : "<p class=\"muted\">No model call recorded.</p>";
+    }
+
+    async function reEvaluate() {
+      try {
+        await api(`/invoices/${selectedInvoiceId}/re-evaluate`, { method: "POST" });
+        await loadInvoices();
+        await openInvoice(selectedInvoiceId);
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    async function loadAudit(id) {
+      const events = await api(`/invoices/${id}/audit`);
+      $("audit-events").innerHTML = events.map((event) => `
+        <details><summary>${escapeHTML(when(event.created_at))} · ${escapeHTML(event.event_type)} · ${escapeHTML(event.actor)}</summary>
+          <pre>${escapeHTML(JSON.stringify(event.details, null, 2))}</pre>
+        </details>`).join("");
+    }
+
+    async function saveCorrection() {
+      try {
+        const corrected = JSON.parse($("extracted-json").value);
+        await api(`/invoices/${selectedInvoiceId}/extracted`, {
+          method: "PUT", body: JSON.stringify(corrected)
+        });
+        await loadInvoices();
+        await openInvoice(selectedInvoiceId);
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    async function submitDecision() {
+      try {
+        await api(`/invoices/${selectedInvoiceId}/decision`, {
+          method: "POST",
+          body: JSON.stringify({
+            action: $("decision-action").value,
+            comment: $("decision-comment").value
+          })
+        });
+        await loadInvoices();
+        await openInvoice(selectedInvoiceId);
+      } catch (error) {
+        showError(error.message);
+      }
+    }
+
+    async function loadRules() {
+      const parameters = await api("/settings/rules");
+      $("tolerance").value = parameters.price_tolerance;
+      $("approval-limit").value = parameters.analyst_approval_limit;
+      const history = await api("/settings/rules/history");
+      $("rules-history").innerHTML = history.length
+        ? history.map((item) => `<p>${escapeHTML(when(item.changed_at))} — ${escapeHTML(item.changed_by)}: tolerance ${escapeHTML(item.price_tolerance)}, limit ${escapeHTML(item.analyst_approval_limit)}</p>`).join("")
+        : "<p>No manager changes yet; system defaults are active.</p>";
+    }
+
+    $("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = $("username").value;
+      const password = $("password").value;
+      authorization = `Basic ${btoa(`${username}:${password}`)}`;
+      try {
+        await startApp();
+        $("password").value = "";
+      } catch (error) {
+        authorization = "";
+        $("login-error").textContent = error.message;
+      }
+    });
+    $("logout").addEventListener("click", () => location.reload());
+    $("refresh").addEventListener("click", () => loadInvoices().catch((error) => showError(error.message)));
+    $("status-filter").addEventListener("change", () => loadInvoices().catch((error) => showError(error.message)));
+    $("upload-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        $("upload-message").textContent = "Reading the invoice and checking it against the PO… this can take up to a minute.";
+        const form = new FormData();
+        form.append("file", $("file").files[0]);
+        const invoice = await api("/invoices", { method: "POST", body: form });
+        $("upload-message").textContent = `${invoice.file_name}: ${invoice.status_text}`;
+        if (isStaff()) $("status-filter").value = "";
+        await loadInvoices();
+        await openInvoice(invoice.id);
+      } catch (error) {
+        $("upload-message").textContent = "";
+        showError(error.message);
+      }
+    });
+    $("rules-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        const parameters = {
+          price_tolerance: $("tolerance").value,
+          analyst_approval_limit: $("approval-limit").value
+        };
+        const result = await api("/settings/rules", { method: "PUT", body: JSON.stringify(parameters) });
+        $("rules-message").textContent = `Saved by ${result.changed_by}. Existing evaluations are unchanged; use "Re-evaluate" on a held invoice to apply the new values.`;
+        await loadRules();
+      } catch (error) {
+        $("rules-message").textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

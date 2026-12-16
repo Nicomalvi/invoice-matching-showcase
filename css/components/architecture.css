@@ -1,5 +1,9 @@
 .arch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); margin-top: var(--space-5); }
 
+
+.arch__note { margin-top: var(--space-5); }
+.arch__note p { margin-bottom: var(--space-3); }
+
 /* A left-to-right flow that wraps; each node points to the next */
 .flow { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; gap: var(--space-3); }
 .flow__node {

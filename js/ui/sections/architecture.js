@@ -5,7 +5,7 @@ import { pick, t } from '../../i18n/i18n.js';
 export default {
   id: 'architecture',
   navKey: 'nav.architecture',
-  render() {
+  render(app) {
     return el(html`
       <section class="section" id="architecture" aria-labelledby="arch-title">
         <h2 id="arch-title">${t('architecture.title')}</h2>
@@ -16,6 +16,10 @@ export default {
             <ol class="flow">${pick(ORIGINAL_FLOW).map((node) => html`
               <li class="flow__node"><strong>${node.name}</strong><span>${node.detail}</span></li>`)}
             </ol>
+            <div class="note arch__note">
+              <p>${t('architecture.backendNote')}</p>
+              <a class="button button--secondary" href="${app.profile.backendUrl}" rel="noopener">${t('architecture.backendLink')}</a>
+            </div>
           </div>
           <div>
             <h3>${t('architecture.pageTitle')}</h3>

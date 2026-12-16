@@ -12,7 +12,7 @@ export function siteHeader({ profile, sections }) {
       </nav>
       <div class="language" role="group" aria-label="${t('nav.language')}">
         ${LANGUAGES.map((l) => html`
-          <button type="button" lang="${l.code}" data-language="${l.code}" aria-pressed="${l.code === language()}">${l.code.toUpperCase()}</button>`)}
+          <button type="button" lang="${l.code}" data-language="${l.code}" aria-pressed="${l.code === language()}">${l.name}</button>`)}
       </div>
     </header>`);
   onClick(node, '[data-language]', (button) => setLanguage(button.dataset.language));

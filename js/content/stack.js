@@ -7,9 +7,9 @@ export const STACK = {
     { layer: 'AI extraction', original: 'GPT on Azure OpenAI, pages rendered with PyMuPDF, httpx with retries', page: 'Prepared replies in the format the model returns' },
     { layer: 'Storage', original: 'SQLAlchemy 2 on PostgreSQL (SQLite locally), append-only audit triggers', page: 'An in-browser store saved to localStorage' },
     { layer: 'Auth', original: 'HTTP Basic, roles checked on every endpoint', page: 'A user switcher; the same role checks in the services' },
-    { layer: 'Tests', original: '169 pytest tests on SQLite and PostgreSQL', page: 'node:test suite, plus 800 random invoices compared with the Python engine' },
+    { layer: 'Tests', original: '188 pytest tests, on SQLite by default or on PostgreSQL', page: 'node:test suite, plus 800 random invoices compared with the Python engine' },
     { layer: 'Languages', original: 'English', page: 'English and Spanish, one text file per language' },
-    { layer: 'Delivery', original: 'Render Blueprint, auto-deploy on push, health check', page: 'Static files; any static host works' },
+    { layer: 'Delivery', original: 'Render Blueprint with a health check; not deployed now', page: 'Static files; any static host works' },
   ],
   es: [
     { layer: 'API', original: 'Python 3.12, FastAPI, Uvicorn', page: 'No hay: todo corre en el navegador' },
@@ -18,8 +18,8 @@ export const STACK = {
     { layer: 'Extracción con IA', original: 'GPT en Azure OpenAI, páginas renderizadas con PyMuPDF, httpx con reintentos', page: 'Respuestas preparadas con el formato que devuelve el modelo' },
     { layer: 'Almacenamiento', original: 'SQLAlchemy 2 sobre PostgreSQL (SQLite en local), auditoría protegida con triggers', page: 'Un store en el navegador guardado en localStorage' },
     { layer: 'Autenticación', original: 'HTTP Basic, roles controlados en cada endpoint', page: 'Un selector de usuario; los mismos controles de rol en los servicios' },
-    { layer: 'Tests', original: '169 tests de pytest sobre SQLite y PostgreSQL', page: 'Suite de node:test, más 800 facturas al azar comparadas con el motor en Python' },
+    { layer: 'Tests', original: '188 tests de pytest, sobre SQLite por defecto o PostgreSQL', page: 'Suite de node:test, más 800 facturas al azar comparadas con el motor en Python' },
     { layer: 'Idiomas', original: 'Inglés', page: 'Inglés y español, un archivo de textos por idioma' },
-    { layer: 'Publicación', original: 'Render Blueprint, deploy automático en cada push, health check', page: 'Archivos estáticos; sirve cualquier hosting estático' },
+    { layer: 'Publicación', original: 'Render Blueprint con health check; hoy no está desplegado', page: 'Archivos estáticos; sirve cualquier hosting estático' },
   ],
 };

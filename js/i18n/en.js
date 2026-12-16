@@ -62,7 +62,7 @@ export default {
   hero: {
     title: 'Supplier invoices, checked against what was ordered and what arrived.',
     lead: 'A system I designed and built. A GPT model reads the invoice, plain code matches it to the purchase order and the goods received, and Accounts Payable makes the final call with a complete audit trail.',
-    note: 'This page runs the same rule engine in your browser, on an invented coffee company. Upload a test invoice as one user, then review it as another.',
+    note: 'The backend is written in Python and SQL. This page runs the same rules in your browser, on an invented coffee company, so it opens at once. Upload a test invoice as one user, then review it as another.',
     tryDemo: 'Try the demo',
     readCode: 'Read the code',
     allMatch: 'Everything matches.',
@@ -255,6 +255,8 @@ export default {
     title: 'Architecture',
     originalTitle: 'The original application',
     originalText: 'One FastAPI process serves the API and the page. The model is called only from the server, so the Azure key never reaches a browser.',
+    backendNote: 'All of this code is in the repository, with its tests, but this page does not run it: a free server would need about a minute to wake up. What you use here is a JavaScript port of the same rules.',
+    backendLink: 'See the Python and SQL code',
     pageTitle: 'This page',
     pageText: 'The same domain, rebuilt as small modules that depend only on the layers below them. Each folder has one job, and pieces with the same shape can be swapped.',
   },

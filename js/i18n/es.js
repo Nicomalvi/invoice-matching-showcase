@@ -59,7 +59,7 @@ export default {
   hero: {
     title: 'Facturas de proveedores, comparadas con lo que se pidió y con lo que llegó.',
     lead: 'Un sistema que diseñé y construí. Un modelo GPT lee la factura, código determinista la compara con la orden de compra y con la mercadería recibida, y Cuentas a Pagar toma la decisión final con un registro de auditoría completo.',
-    note: 'Esta página corre el mismo motor de reglas en tu navegador, con una empresa de café inventada. Subí una factura de prueba con un usuario y revisala con otro.',
+    note: 'El backend está escrito en Python y SQL. Esta página corre las mismas reglas en tu navegador, con una empresa de café inventada, para abrir al instante. Subí una factura de prueba con un usuario y revisala con otro.',
     tryDemo: 'Probar la demo',
     readCode: 'Ver el código',
     allMatch: 'Todo coincide.',
@@ -274,6 +274,8 @@ export default {
     title: 'Arquitectura',
     originalTitle: 'La aplicación original',
     originalText: 'Un solo proceso FastAPI sirve la API y la página. El modelo se llama solo desde el servidor, así que la clave de Azure nunca llega a un navegador.',
+    backendNote: 'Todo este código está en el repositorio, con sus tests, pero esta página no lo ejecuta: un servidor gratuito tardaría cerca de un minuto en despertar. Lo que usás acá es una versión en JavaScript de las mismas reglas.',
+    backendLink: 'Ver el código en Python y SQL',
     pageTitle: 'Esta página',
     pageText: 'El mismo dominio, rearmado en módulos chicos que solo dependen de las capas de abajo. Cada carpeta tiene una sola tarea, y las piezas con la misma forma se pueden intercambiar.',
   },

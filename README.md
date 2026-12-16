@@ -4,7 +4,7 @@
 
 Before a company pays a supplier invoice, someone has to check it against what was ordered and what actually arrived. This project automates that check and leaves the doubtful cases to people, with a record of every step.
 
-This repository is the browser version of a system I first built with Python, FastAPI and PostgreSQL. The rule engine is ported to JavaScript, so the whole demo runs on static files, with no server.
+I built it first in Python, with FastAPI and a SQL database. That code is in [`backend/`](./backend/), with its tests. The live demo does not run it: it uses a JavaScript port of the same rules, so it opens at once instead of waiting for a free server to wake up.
 
 ## What it does
 
@@ -25,6 +25,7 @@ The twelve sample documents cover clean matches, price differences, a partial de
 ## Structure
 
 ```
+backend/         Python application: rule engine, API, database and 188 tests
 data/            Suppliers, purchase orders, goods received, and the sample documents
 js/domain/       Rule engine, line matcher and one file per rule (no browser code)
 js/state/        Store, storage adapters and audit log
@@ -35,15 +36,17 @@ js/i18n/         Texts in English and Spanish
 tests/           Rule engine, review workflow, sample documents and translations
 ```
 
-Plain JavaScript modules and CSS, with no framework, no dependencies and no build step.
+The demo is plain JavaScript modules and CSS, with no framework, no dependencies and no build step. The backend and the demo read the same files in `data/`.
 
-## Compared with the original
+## Demo and backend compared
 
-- The JavaScript engine was checked against the Python one on 800 randomly altered invoices, using an earlier data set. Outcomes and messages matched, apart from how repeated reasons are grouped.
-- The original calls a GPT model on Azure OpenAI. Here the model's replies are prepared by hand, in the same format.
+- Both engines were run on 800 randomly altered invoices and gave the same outcome every time. The reasons differ in small ways: for example, when the purchase order is unreadable, the JavaScript engine may also report a possible duplicate.
+- The backend calls a GPT model on Azure OpenAI. Here the model's replies are prepared by hand, in the same format.
 - A user switcher replaces the login, and data is saved only in the visitor's browser.
 
 ## Known limits
+
+These apply to both versions.
 
 - If a correction makes every rule pass, the invoice is paid without a second person.
 - An analyst can approve an invoice that the rules had rejected, such as a duplicate, when its total is under the limit. That approval does not repeat the quantity check.
@@ -54,5 +57,7 @@ Plain JavaScript modules and CSS, with no framework, no dependencies and no buil
 npx serve .                      # the page
 node --test tests/*.test.mjs     # the tests, Node 18 or newer
 ```
+
+For the Python application, see [`backend/README.md`](./backend/README.md).
 
 Brumalia Coffee, its suppliers and all the documents are fictional.

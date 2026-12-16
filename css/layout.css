@@ -40,11 +40,13 @@
   h2 { font-size: var(--step-2); }
 }
 
-/* Language switch: two small buttons, the current one filled */
-.language { display: flex; border: 1px solid var(--ink); border-radius: var(--radius-control); overflow: hidden; flex: none; }
+/* Language switch: full names and an easy target to press, the current one filled */
+.language { display: flex; border: 2px solid var(--ink); border-radius: var(--radius-control); overflow: hidden; flex: none; }
 .language button {
   border: 0; background: transparent; color: var(--ink); cursor: pointer;
-  padding: var(--space-1) var(--space-2); font: 700 0.78rem var(--font-sans); letter-spacing: 0.04em;
+  min-height: 2.6rem; padding: 0 var(--space-4); font: 700 var(--step-0)/1 var(--font-sans);
 }
+.language button:hover { background: #d3dae3; }
+.language button[aria-pressed="true"]:hover { background: var(--ink); }
 .language button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .site-header nav { margin-left: auto; }

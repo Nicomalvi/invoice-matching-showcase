@@ -1,0 +1,34 @@
+.review__columns { display: grid; grid-template-columns: minmax(19rem, 0.9fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+
+.queue__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); max-height: 46rem; overflow-y: auto; }
+.queue__item {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: start;
+  padding: var(--space-3); border: 1px solid transparent; border-radius: var(--radius-control);
+  background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+}
+.queue__item:hover { background: #f1f4f8; }
+.queue__item[aria-current="true"] { border-color: var(--blue); background: #eef2fb; }
+.queue__main, .queue__side { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.queue__main strong { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue__main small, .queue__side small { color: var(--ink-soft); font-size: 0.78rem; }
+.queue__side { align-items: end; flex: none; }
+
+.detail__head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule); margin-bottom: var(--space-4); }
+.detail__head h3 { font-size: var(--step-2); margin-bottom: var(--space-1); }
+.detail--empty { display: grid; place-items: center; min-height: 18rem; }
+
+.fold { margin: var(--space-4) 0; border: 1px solid var(--rule); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); }
+.fold summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.fold[open] summary { margin-bottom: var(--space-4); }
+
+.evaluations { padding-left: var(--space-5); font-size: var(--step--1); }
+
+.parameters__form { display: grid; grid-template-columns: repeat(2, minmax(0, 14rem)) auto; gap: var(--space-4); align-items: end; justify-content: start; margin: var(--space-4) 0; }
+table.plain { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+table.plain th, table.plain td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 900px) {
+  .review__columns { grid-template-columns: 1fr; }
+  .queue__list { max-height: 20rem; }
+  .parameters__form { grid-template-columns: 1fr; }
+}

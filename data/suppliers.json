@@ -1,0 +1,50 @@
+[
+  {
+    "supplier_id": "V-11",
+    "legal_name": "Tavrela Packaging Lda",
+    "tax_id": "PT517382043",
+    "default_currency": "EUR",
+    "status": "active",
+    "address": "Rua da Cortiça Velha 218, 4100-000 Porto, Portugal"
+  },
+  {
+    "supplier_id": "V-12",
+    "legal_name": "Nubrisa Software SAS",
+    "tax_id": "FR83904173625",
+    "default_currency": "EUR",
+    "status": "active",
+    "address": "7 passage des Ardoises, 69000 Lyon, France"
+  },
+  {
+    "supplier_id": "V-13",
+    "legal_name": "Ferrolume Macchine S.r.l.",
+    "tax_id": "IT03927518461",
+    "default_currency": "EUR",
+    "status": "active",
+    "address": "Via dei Tornitori 63, 40100 Bologna, Italy"
+  },
+  {
+    "supplier_id": "V-14",
+    "legal_name": "Kestervaart Logistics B.V.",
+    "tax_id": "NL862049172B01",
+    "default_currency": "EUR",
+    "status": "active",
+    "address": "Zoutkade 31, 3000 AA Rotterdam, Netherlands"
+  },
+  {
+    "supplier_id": "V-15",
+    "legal_name": "Dunmarrow Dairy Ltd",
+    "tax_id": "IE3907254T",
+    "default_currency": "EUR",
+    "status": "active",
+    "address": "Unit 4, Hazelbrook Yard, Cork, Ireland"
+  },
+  {
+    "supplier_id": "V-16",
+    "legal_name": "Olmedal Formación S.L.",
+    "tax_id": "ESB72603817",
+    "default_currency": "EUR",
+    "status": "inactive",
+    "address": "Calle del Telar 9, 37000 Salamanca, Spain"
+  }
+]

@@ -1,0 +1,21 @@
+/* A rubber stamp: double border, slight tilt, ink that multiplies with the paper below. */
+.stamp {
+  --tone: var(--neutral);
+  display: inline-block;
+  color: var(--tone);
+  border: 3px double var(--tone);
+  border-radius: 4px;
+  font: 700 var(--step--1)/1 var(--font-type);
+  text-transform: uppercase;   /* stamps are cut in capitals */
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  transform: rotate(-3deg);
+}
+.stamp--small { padding: 0.3em 0.5em 0.25em; font-size: 0.72rem; border-width: 3px; }
+.stamp--large { padding: 0.35em 0.6em 0.3em; font-size: var(--step-1); border-width: 5px; transform: rotate(-6deg); }
+.stamp--pay { --tone: var(--pay); }
+.stamp--hold { --tone: var(--hold); }
+.stamp--reject { --tone: var(--reject); }
+.stamp--ink { --tone: var(--blue); }
+.stamp--neutral { --tone: var(--neutral); }

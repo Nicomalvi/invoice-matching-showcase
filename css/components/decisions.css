@@ -1,0 +1,10 @@
+.decisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-5); }
+.decision-card { border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+.decision-card h3 { font-size: var(--step-0); font-style: italic; font-weight: 400; color: var(--ink-soft); }
+.decision-card p:first-of-type { font-weight: 600; }
+.decision-card p { margin-bottom: var(--space-2); }
+
+.stack { width: 100%; border-collapse: collapse; margin-top: var(--space-5); background: var(--paper); border: 1px solid var(--rule); }
+.stack th, .stack td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--rule); }
+.stack thead th { background: var(--ink); color: #fff; font-size: var(--step--1); }
+.stack tbody th { width: 9rem; }

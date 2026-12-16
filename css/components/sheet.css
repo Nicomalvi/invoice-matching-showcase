@@ -1,0 +1,40 @@
+/* Paper documents, typed on a typewriter. */
+.sheet {
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-paper);
+  padding: var(--space-5);
+  font: 400 0.86rem/1.45 var(--font-type);
+  color: #23262d;
+}
+.sheet p { margin: 0; }
+.sheet--po { background: var(--canary); }
+.sheet--grn { background: var(--pink); }
+.sheet--compact { padding: var(--space-4); font-size: 0.76rem; }
+
+.sheet__head { display: flex; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid currentColor; }
+.sheet__party { font-weight: 700; }
+.sheet__doc { text-align: right; }
+.sheet__kind { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.sheet__meta { display: flex; gap: var(--space-5); flex-wrap: wrap; margin: var(--space-3) 0; }
+.sheet__meta dt, .sheet__totals dt { font-weight: 700; }
+.sheet__meta dd, .sheet__totals dd { margin: 0; }
+
+.sheet__lines { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; }
+.sheet__lines th { text-align: left; border-bottom: 1px dashed currentColor; font-weight: 700; padding: var(--space-1) var(--space-2) var(--space-1) 0; }
+.sheet__lines td { padding: var(--space-1) var(--space-2) var(--space-1) 0; vertical-align: top; }
+.sheet__lines th:not(:nth-child(2)):not(:first-child), .sheet__lines td:not(:nth-child(2)):not(:first-child) { text-align: right; }
+.sheet--invoice .sheet__lines th:first-child, .sheet--invoice .sheet__lines td:first-child { text-align: left; }
+.sheet--invoice .sheet__lines td:nth-child(2), .sheet--invoice .sheet__lines th:nth-child(2) { text-align: right; }
+
+.sheet__totals { display: grid; justify-content: end; gap: 0 var(--space-4); grid-template-columns: auto auto; }
+.sheet__totals div { display: contents; }
+.sheet__totals dd { text-align: right; }
+.sheet__grand dt, .sheet__grand dd { border-top: 1px solid currentColor; padding-top: var(--space-1); }
+
+.smudge {
+  display: inline-block; padding: 0 0.3em; border-radius: 3px;
+  background: repeating-linear-gradient(115deg, #c9ccd3 0 3px, #dfe1e6 3px 6px);
+  color: transparent; filter: blur(0.6px); user-select: none;
+}

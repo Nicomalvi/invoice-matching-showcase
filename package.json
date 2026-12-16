@@ -1,0 +1,10 @@
+{
+  "name": "invoice-matching-showcase",
+  "private": true,
+  "type": "module",
+  "description": "Static showcase of a supplier invoice three-way matching system, with the rule engine running in the browser.",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

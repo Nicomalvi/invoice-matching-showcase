@@ -1,0 +1,190 @@
+[
+  {
+    "po_number": "PUR-4107",
+    "supplier_id": "V-11",
+    "po_date": "2026-02-03",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "CUP-12-DW",
+        "description": "Double-wall paper cup, 12 oz, case of 500",
+        "quantity_ordered": 60,
+        "unit_price": 38.5
+      },
+      {
+        "line_number": 2,
+        "item_code": "BAG-250-KV",
+        "description": "Kraft coffee bag with valve, 250 g, box of 200",
+        "quantity_ordered": 25,
+        "unit_price": 46.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4112",
+    "supplier_id": "V-13",
+    "po_date": "2026-02-12",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "GRD-64-CT",
+        "description": "Countertop burr grinder, 64 mm",
+        "quantity_ordered": 8,
+        "unit_price": 412.0
+      },
+      {
+        "line_number": 2,
+        "item_code": "JUG-600-SS",
+        "description": "Stainless steel milk jug, 600 ml",
+        "quantity_ordered": 24,
+        "unit_price": 17.5
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4118",
+    "supplier_id": "V-15",
+    "po_date": "2026-03-02",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "OAT-BAR-1L",
+        "description": "Barista oat drink, 1 L, crate of 12",
+        "quantity_ordered": 70,
+        "unit_price": 21.6
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4123",
+    "supplier_id": "V-12",
+    "po_date": "2026-03-09",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "POS-TERM-M",
+        "description": "Till software, per terminal and month",
+        "quantity_ordered": 36,
+        "unit_price": 29.0
+      },
+      {
+        "line_number": 2,
+        "item_code": "WEB-ORD-M",
+        "description": "Online ordering module, per shop and month",
+        "quantity_ordered": 12,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4131",
+    "supplier_id": "V-11",
+    "po_date": "2026-03-17",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "GFT-DUO-50",
+        "description": "Gift box for two coffee bags, pack of 50",
+        "quantity_ordered": 30,
+        "unit_price": 62.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4136",
+    "supplier_id": "V-13",
+    "po_date": "2026-04-07",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "ESP-2G-11L",
+        "description": "Two-group espresso machine, 11 L boiler",
+        "quantity_ordered": 2,
+        "unit_price": 3150.0
+      },
+      {
+        "line_number": 2,
+        "item_code": "FLT-SOFT-C",
+        "description": "Water softener cartridge",
+        "quantity_ordered": 10,
+        "unit_price": 38.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4142",
+    "supplier_id": "V-14",
+    "po_date": "2026-04-15",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "PAL-REF-RO",
+        "description": "Refrigerated pallet, port to roastery",
+        "quantity_ordered": 18,
+        "unit_price": 96.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4149",
+    "supplier_id": "V-15",
+    "po_date": "2026-04-28",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "MLK-WHL-10",
+        "description": "Whole milk, 10 L bag-in-box",
+        "quantity_ordered": 85,
+        "unit_price": 11.4
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4155",
+    "supplier_id": "V-12",
+    "po_date": "2026-05-06",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "POS-TERM-M",
+        "description": "Till software, per terminal and month",
+        "quantity_ordered": 40,
+        "unit_price": 29.0
+      }
+    ]
+  },
+  {
+    "po_number": "PUR-4165",
+    "supplier_id": "V-12",
+    "po_date": "2026-05-19",
+    "currency": "EUR",
+    "status": "open",
+    "lines": [
+      {
+        "line_number": 1,
+        "item_code": "WEB-ORD-M",
+        "description": "Online ordering module, per shop and month",
+        "quantity_ordered": 14,
+        "unit_price": 45.0
+      }
+    ]
+  }
+]

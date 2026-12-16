@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 var(--space-4); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); letter-spacing: -0.025em; }
+h3 { font-size: var(--step-1); }
+h4 { font-size: var(--step-0); margin-top: var(--space-5); }
+p { margin: 0 0 var(--space-4); max-width: 68ch; }
+
+a { color: var(--blue); text-underline-offset: 0.18em; }
+a:hover { color: var(--blue-dark); }
+
+code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 0.85em; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.muted { color: var(--ink-soft); }
+.empty { color: var(--ink-soft); font-style: italic; }
+.scroll { overflow-x: auto; }
+
+.loading, .load-error { padding: var(--space-7) var(--space-5); text-align: center; }

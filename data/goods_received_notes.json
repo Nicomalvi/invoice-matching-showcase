@@ -1,0 +1,139 @@
+[
+  {
+    "grn_number": "REC-7203",
+    "po_number": "PUR-4107",
+    "received_date": "2026-02-11",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 60
+      },
+      {
+        "po_line_number": 2,
+        "quantity_received": 25
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7209",
+    "po_number": "PUR-4112",
+    "received_date": "2026-02-23",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 5
+      },
+      {
+        "po_line_number": 2,
+        "quantity_received": 24
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7216",
+    "po_number": "PUR-4112",
+    "received_date": "2026-03-04",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 3
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7221",
+    "po_number": "PUR-4118",
+    "received_date": "2026-03-10",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 70
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7230",
+    "po_number": "PUR-4123",
+    "received_date": "2026-03-31",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 36
+      },
+      {
+        "po_line_number": 2,
+        "quantity_received": 12
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7234",
+    "po_number": "PUR-4131",
+    "received_date": "2026-03-30",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 30
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7245",
+    "po_number": "PUR-4136",
+    "received_date": "2026-04-24",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 2
+      },
+      {
+        "po_line_number": 2,
+        "quantity_received": 10
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7251",
+    "po_number": "PUR-4142",
+    "received_date": "2026-04-29",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 14
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7258",
+    "po_number": "PUR-4149",
+    "received_date": "2026-05-07",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 85
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7264",
+    "po_number": "PUR-4155",
+    "received_date": "2026-05-31",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 40
+      }
+    ]
+  },
+  {
+    "grn_number": "REC-7272",
+    "po_number": "PUR-4165",
+    "received_date": "2026-06-01",
+    "lines": [
+      {
+        "po_line_number": 1,
+        "quantity_received": 14
+      }
+    ]
+  }
+]

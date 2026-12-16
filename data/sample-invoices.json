@@ -1,0 +1,448 @@
+[
+  {
+    "id": "DOC-01",
+    "file_name": "DOC-01.pdf",
+    "label": {
+      "en": "Everything matches",
+      "es": "Todo coincide"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Tavrela Packaging Lda",
+        "supplier_tax_id": "PT517382043",
+        "invoice_number": "TP/0631",
+        "invoice_date": "2026-02-16",
+        "due_date": "2026-03-18",
+        "po_references": [
+          "PUR-4107"
+        ],
+        "currency": "EUR",
+        "subtotal": "3460.00",
+        "tax_amount": "795.80",
+        "total_amount": "4255.80",
+        "lines": [
+          {
+            "description": "Double-wall paper cup, 12 oz, case of 500",
+            "quantity": "60",
+            "unit_price": "38.50",
+            "line_total": "2310.00",
+            "po_line_reference": null
+          },
+          {
+            "description": "Kraft coffee bag with valve, 250 g, box of 200",
+            "quantity": "25",
+            "unit_price": "46.00",
+            "line_total": "1150.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-02",
+    "file_name": "DOC-02.pdf",
+    "label": {
+      "en": "Matches, delivered in two parts",
+      "es": "Coincide, entregada en dos partes"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Ferrolume Macchine S.r.l.",
+        "supplier_tax_id": "IT03927518461",
+        "invoice_number": "FM26-2208",
+        "invoice_date": "2026-03-06",
+        "due_date": "2026-04-05",
+        "po_references": [
+          "PUR-4112"
+        ],
+        "currency": "EUR",
+        "subtotal": "3716.00",
+        "tax_amount": "817.52",
+        "total_amount": "4533.52",
+        "lines": [
+          {
+            "description": "Countertop burr grinder, 64 mm",
+            "quantity": "8",
+            "unit_price": "412.00",
+            "line_total": "3296.00",
+            "po_line_reference": null
+          },
+          {
+            "description": "Stainless steel milk jug, 600 ml",
+            "quantity": "24",
+            "unit_price": "17.50",
+            "line_total": "420.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-03",
+    "file_name": "DOC-03.png",
+    "label": {
+      "en": "Phone photo, matches",
+      "es": "Foto de celular, coincide"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Dunmarrow Dairy Ltd",
+        "supplier_tax_id": "IE3907254T",
+        "invoice_number": "DD90417",
+        "invoice_date": "2026-03-13",
+        "due_date": "2026-04-12",
+        "po_references": [
+          "PUR-4118"
+        ],
+        "currency": "EUR",
+        "subtotal": "1512.00",
+        "tax_amount": "347.76",
+        "total_amount": "1859.76",
+        "lines": [
+          {
+            "description": "Barista oat drink, 1 L, crate of 12",
+            "quantity": "70",
+            "unit_price": "21.60",
+            "line_total": "1512.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-04",
+    "file_name": "DOC-04.pdf",
+    "label": {
+      "en": "Price +2.2%, inside tolerance",
+      "es": "Precio +2,2 %, dentro de la tolerancia"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Nubrisa Software SAS",
+        "supplier_tax_id": "FR83904173625",
+        "invoice_number": "NB-F-5520",
+        "invoice_date": "2026-04-01",
+        "due_date": "2026-05-01",
+        "po_references": [
+          "PUR-4123"
+        ],
+        "currency": "EUR",
+        "subtotal": "1596.00",
+        "tax_amount": "319.20",
+        "total_amount": "1915.20",
+        "lines": [
+          {
+            "description": "Till software, per terminal and month",
+            "quantity": "36",
+            "unit_price": "29.00",
+            "line_total": "1044.00",
+            "po_line_reference": null
+          },
+          {
+            "description": "Online ordering module, per shop and month",
+            "quantity": "12",
+            "unit_price": "46.00",
+            "line_total": "552.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-05",
+    "file_name": "DOC-05.pdf",
+    "label": {
+      "en": "Price +7%",
+      "es": "Precio +7 %"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Tavrela Packaging Lda",
+        "supplier_tax_id": "PT517382043",
+        "invoice_number": "TP/0694",
+        "invoice_date": "2026-04-02",
+        "due_date": "2026-05-02",
+        "po_references": [
+          "PUR-4131"
+        ],
+        "currency": "EUR",
+        "subtotal": "1990.20",
+        "tax_amount": "457.75",
+        "total_amount": "2447.95",
+        "lines": [
+          {
+            "description": "Gift box for two coffee bags, pack of 50",
+            "quantity": "30",
+            "unit_price": "66.34",
+            "line_total": "1990.20",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-06",
+    "file_name": "DOC-06.png",
+    "label": {
+      "en": "Price +15%, total above analyst limit",
+      "es": "Precio +15 %, total sobre el límite del analista"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Ferrolume Macchine S.r.l.",
+        "supplier_tax_id": "IT03927518461",
+        "invoice_number": "FM26-2291",
+        "invoice_date": "2026-04-27",
+        "due_date": "2026-05-27",
+        "po_references": [
+          "PUR-4136"
+        ],
+        "currency": "EUR",
+        "subtotal": "6737.00",
+        "tax_amount": "1482.14",
+        "total_amount": "8219.14",
+        "lines": [
+          {
+            "description": "Two-group espresso machine, 11 L boiler",
+            "quantity": "2",
+            "unit_price": "3150.00",
+            "line_total": "6300.00",
+            "po_line_reference": null
+          },
+          {
+            "description": "Water softener cartridge",
+            "quantity": "10",
+            "unit_price": "43.70",
+            "line_total": "437.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-07",
+    "file_name": "DOC-07.pdf",
+    "label": {
+      "en": "Invoiced 18, received 14",
+      "es": "Facturadas 18, recibidas 14"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Kestervaart Logistics B.V.",
+        "supplier_tax_id": "NL862049172B01",
+        "invoice_number": "KL.26.0385",
+        "invoice_date": "2026-05-04",
+        "due_date": "2026-06-03",
+        "po_references": [
+          "PUR-4142"
+        ],
+        "currency": "EUR",
+        "subtotal": "1728.00",
+        "tax_amount": "362.88",
+        "total_amount": "2090.88",
+        "lines": [
+          {
+            "description": "Refrigerated pallet, port to roastery",
+            "quantity": "18",
+            "unit_price": "96.00",
+            "line_total": "1728.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-08",
+    "file_name": "DOC-08.pdf",
+    "label": {
+      "en": "The same invoice, sent again",
+      "es": "La misma factura, enviada otra vez"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Ferrolume Macchine S.r.l.",
+        "supplier_tax_id": "IT03927518461",
+        "invoice_number": "FM26-2208",
+        "invoice_date": "2026-03-06",
+        "due_date": "2026-04-05",
+        "po_references": [
+          "PUR-4112"
+        ],
+        "currency": "EUR",
+        "subtotal": "3716.00",
+        "tax_amount": "817.52",
+        "total_amount": "4533.52",
+        "lines": [
+          {
+            "description": "Countertop burr grinder, 64 mm",
+            "quantity": "8",
+            "unit_price": "412.00",
+            "line_total": "3296.00",
+            "po_line_reference": null
+          },
+          {
+            "description": "Stainless steel milk jug, 600 ml",
+            "quantity": "24",
+            "unit_price": "17.50",
+            "line_total": "420.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-09",
+    "file_name": "DOC-09.png",
+    "label": {
+      "en": "Coffee stain over the quantity",
+      "es": "Mancha de café sobre la cantidad"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Dunmarrow Dairy Ltd",
+        "supplier_tax_id": "IE3907254T",
+        "invoice_number": "DD90588",
+        "invoice_date": "2026-05-11",
+        "due_date": "2026-06-10",
+        "po_references": [
+          "PUR-4149"
+        ],
+        "currency": "EUR",
+        "subtotal": "969.00",
+        "tax_amount": "222.87",
+        "total_amount": "1191.87",
+        "lines": [
+          {
+            "description": "Whole milk, 10 L bag-in-box",
+            "quantity": null,
+            "unit_price": "11.40",
+            "line_total": "969.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": [
+          "lines"
+        ]
+      }
+    }
+  },
+  {
+    "id": "DOC-10",
+    "file_name": "DOC-10.pdf",
+    "label": {
+      "en": "A quotation, not an invoice",
+      "es": "Un presupuesto, no una factura"
+    },
+    "extraction": {
+      "is_invoice": false,
+      "document_type": "quotation",
+      "invoice": null
+    }
+  },
+  {
+    "id": "DOC-11",
+    "file_name": "DOC-11.pdf",
+    "label": {
+      "en": "Unknown purchase order",
+      "es": "Orden de compra desconocida"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Tavrela Packaging Lda",
+        "supplier_tax_id": "PT517382043",
+        "invoice_number": "TP/0758",
+        "invoice_date": "2026-05-26",
+        "due_date": "2026-06-25",
+        "po_references": [
+          "PUR-4198"
+        ],
+        "currency": "EUR",
+        "subtotal": "246.60",
+        "tax_amount": "56.72",
+        "total_amount": "303.32",
+        "lines": [
+          {
+            "description": "Compostable cup lid, 90 mm, case of 1000",
+            "quantity": "9",
+            "unit_price": "27.40",
+            "line_total": "246.60",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": []
+      }
+    }
+  },
+  {
+    "id": "DOC-12",
+    "file_name": "DOC-12.png",
+    "label": {
+      "en": "Coffee stain over the PO number",
+      "es": "Mancha de café sobre el número de OC"
+    },
+    "extraction": {
+      "is_invoice": true,
+      "document_type": "invoice",
+      "invoice": {
+        "supplier_name": "Nubrisa Software SAS",
+        "supplier_tax_id": "FR83904173625",
+        "invoice_number": "NB-F-5673",
+        "invoice_date": "2026-06-03",
+        "due_date": "2026-07-03",
+        "po_references": [],
+        "currency": "EUR",
+        "subtotal": "630.00",
+        "tax_amount": "126.00",
+        "total_amount": "756.00",
+        "lines": [
+          {
+            "description": "Online ordering module, per shop and month",
+            "quantity": "14",
+            "unit_price": "45.00",
+            "line_total": "630.00",
+            "po_line_reference": null
+          }
+        ],
+        "unreadable_fields": [
+          "po_references"
+        ]
+      }
+    }
+  }
+]

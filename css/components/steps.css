@@ -1,0 +1,14 @@
+/* The pipeline really is a sequence, so the steps are numbered. */
+.steps { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; grid-template-columns: repeat(5, 1fr); counter-reset: step; }
+.steps__item { counter-increment: step; padding: var(--space-4) var(--space-4) 0 0; border-top: 3px solid var(--ink); position: relative; }
+.steps__item::before { content: counter(step); display: block; font: 700 var(--step-2)/1 var(--font-type); color: var(--blue); margin-bottom: var(--space-3); }
+.steps__item h3 { margin-bottom: var(--space-2); }
+.steps__item p { font-size: var(--step--1); color: var(--ink-soft); }
+.steps__item:nth-child(4) { border-top-color: var(--blue); }
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+}

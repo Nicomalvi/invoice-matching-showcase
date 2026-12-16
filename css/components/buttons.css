@@ -1,0 +1,31 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.6rem; padding: 0 var(--space-4);
+  border: 1px solid var(--blue); border-radius: var(--radius-control);
+  background: var(--blue); color: #fff;
+  font: 600 var(--step--1)/1 var(--font-sans); text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.button--secondary { background: var(--paper); color: var(--blue); }
+.button--secondary:hover { background: #eef2fb; color: var(--blue-dark); }
+.button--quiet { background: transparent; border-color: transparent; color: var(--blue); padding: 0 var(--space-2); }
+.button--quiet:hover { background: transparent; border-color: transparent; color: var(--blue-dark); text-decoration: underline; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.chip {
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--paper);
+  padding: var(--space-1) var(--space-3); font: 600 var(--step--1) var(--font-sans); color: var(--ink); cursor: pointer;
+}
+.chip span { color: var(--ink-soft); font-weight: 400; margin-left: var(--space-1); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] span { color: #c9d1e2; }
+
+.tabs { display: flex; gap: var(--space-1); margin-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
+.tabs button {
+  border: 0; background: none; padding: var(--space-2) var(--space-3);
+  font: 600 var(--step--1) var(--font-sans); color: var(--ink-soft); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }

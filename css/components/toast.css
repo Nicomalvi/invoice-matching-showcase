@@ -1,0 +1,4 @@
+.toasts { position: fixed; bottom: var(--space-5); right: var(--space-5); z-index: 50; display: grid; gap: var(--space-2); max-width: min(26rem, calc(100vw - 2rem)); }
+.toast { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--ink); color: #fff; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.5); font-size: var(--step--1); }
+.toast--ok { background: var(--pay); }
+.toast--error { background: var(--reject); }

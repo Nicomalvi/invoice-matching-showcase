@@ -1,0 +1,11 @@
+.rule-groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-5); }
+.rule-group { border-top: 6px solid var(--tone); padding-top: var(--space-4); }
+.rule-group--reject { --tone: var(--reject); }
+.rule-group--hold { --tone: var(--hold); }
+.rule-group h3 { color: var(--tone); }
+.rule-group ul { list-style: none; padding: 0; margin: 0; }
+.rule { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); }
+.rule code { color: var(--ink-soft); font-size: 0.74rem; padding-left: calc(2.2rem + var(--space-3)); }
+.rule.is-off .rule__title { color: var(--ink-soft); text-decoration: line-through; }
+
+@media (max-width: 820px) { .rule-groups { grid-template-columns: 1fr; } }

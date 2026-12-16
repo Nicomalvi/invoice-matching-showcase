@@ -1,0 +1,16 @@
+.match { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.match th, .match td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.match thead th { font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.match .num { text-align: right; font-variant-numeric: tabular-nums; }
+.match td small { display: block; color: var(--ink-soft); font-size: 0.75rem; }
+
+/* Column groups take the colour of their document */
+.match .group { text-align: center; color: var(--ink); border-bottom: 3px solid; }
+.match .group--invoice { border-bottom-color: var(--rule); }
+.match .group--po { border-bottom-color: #e2cf5c; background: color-mix(in srgb, var(--canary) 45%, transparent); }
+.match .group--grn { border-bottom-color: #e2a1ae; background: color-mix(in srgb, var(--pink) 45%, transparent); }
+
+.match .flag { color: var(--hold); font-weight: 800; background: #fbf3e6; }
+.match .flag-text { color: var(--hold) !important; font-weight: 700; }
+.match tr.is-bad td { color: var(--reject); background: #fbeeee; }
+.match tr.is-warn td:nth-child(2) small { color: var(--hold); font-weight: 600; }

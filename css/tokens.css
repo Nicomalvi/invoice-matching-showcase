@@ -1,0 +1,43 @@
+/* Design tokens: change the look of the whole page from here.
+   The palette comes from carbon-copy business forms: white original, canary and pink copies,
+   ballpoint-blue ink, and the three rubber-stamp colours of an AP desk. */
+:root {
+  --desk: #e4e8ec;          /* page background */
+  --paper: #ffffff;         /* the invoice */
+  --canary: #fbf0b2;        /* the purchase order copy */
+  --pink: #f7d7de;          /* the goods received copy */
+  --ink: #1d2a48;           /* text, ballpoint navy */
+  --ink-soft: #56627a;
+  --rule: #c5ccd6;          /* lines and borders */
+  --blue: #2b4ea2;          /* actions */
+  --blue-dark: #1f3a7c;
+
+  --pay: #1d7448;
+  --hold: #a8640a;
+  --reject: #b8262c;
+  --neutral: #6b7486;
+
+  --font-sans: 'Public Sans', system-ui, sans-serif;
+  --font-type: 'Courier Prime', 'Courier New', monospace; /* typewritten documents only */
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 2.441rem;
+  --step-4: 3.2rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --space-8: 6.5rem;
+
+  --radius-paper: 2px;      /* paper has sharp corners */
+  --radius-control: 6px;    /* controls are softer */
+  --shadow-paper: 0 1px 0 rgba(29, 42, 72, 0.08), 0 10px 24px -14px rgba(29, 42, 72, 0.45);
+  --page-width: 1180px;
+}

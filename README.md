@@ -18,6 +18,7 @@ The twelve sample documents cover clean matches, price differences, a partial de
 ## Design
 
 - **The model reads, the rules decide.** AI only turns a document into data. The decision is plain code, so it can be tested and reproduced.
+- **The model is a replaceable part.** The backend runs with a simulated model by default, so it needs no key. Changing to GPT on Azure OpenAI is one environment variable, and another provider is one new function.
 - **Unreadable is not missing.** A stained purchase order number is held for a person; a missing one is rejected.
 - **Nothing is paid on a guess.** A line that only resembles the purchase order is proposed, then confirmed by a person.
 - **One file per rule.** The engine runs whatever rules it is given, and the page can switch them off to show the effect of each one.
@@ -25,7 +26,7 @@ The twelve sample documents cover clean matches, price differences, a partial de
 ## Structure
 
 ```
-backend/         Python application: rule engine, API, database and 188 tests
+backend/         Python application: rule engine, API, database and 197 tests
 data/            Suppliers, purchase orders, goods received, and the sample documents
 js/domain/       Rule engine, line matcher and one file per rule (no browser code)
 js/state/        Store, storage adapters and audit log
@@ -40,8 +41,8 @@ The demo is plain JavaScript modules and CSS, with no framework, no dependencies
 
 ## Demo and backend compared
 
-- Both engines were run on 800 randomly altered invoices and gave the same outcome every time. The reasons differ in small ways: for example, when the purchase order is unreadable, the JavaScript engine may also report a possible duplicate.
-- The backend calls a GPT model on Azure OpenAI. Here the model's replies are prepared by hand, in the same format.
+- A test runs both engines on the sample invoices and on 800 altered ones, and fails if their outcomes or reasons stop matching. One difference is allowed: when the purchase order is unreadable, the JavaScript engine may also report a possible duplicate.
+- The demo always uses prepared readings of the sample documents. The backend uses the same ones by default, and can read any invoice with a real model.
 - A user switcher replaces the login, and data is saved only in the visitor's browser.
 
 ## Known limits

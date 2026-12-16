@@ -24,7 +24,7 @@ from app.db.rule_parameter_repo import get_current_parameters
 from app.db.tables import InvoiceRow
 from app.domain.explanations import explain, status_text
 from app.domain.models import ExtractedInvoice, Reason
-from app.extraction.extractor import extract_invoice
+from app.extraction.choose import current_extractor
 from app.services.intake import Extractor, process_document
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
@@ -103,7 +103,7 @@ def get_session():
 
 
 def get_extractor() -> Extractor:
-    return extract_invoice
+    return current_extractor()
 
 
 # --- Helpers ---

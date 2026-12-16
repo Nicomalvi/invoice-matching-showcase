@@ -1,5 +1,4 @@
 import argparse
-import json
 import time
 from pathlib import Path
 
@@ -7,11 +6,10 @@ from app.domain.engine import evaluate
 from app.domain.models import ProcessedInvoice
 from app.domain.reference import load_reference_data
 from app.extraction.extractor import ExtractionError, ExtractionResult, extract_invoice
+from app.extraction.sample_extractor import sample_reading
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = Path(__file__).resolve().parents[1] / ".extraction_cache"
-# Prepared readings of the sample documents, shared with the browser demo
-SAMPLES_FILE = REPO_ROOT / "data" / "sample-invoices.json"
 
 # The outcome each sample document was made to show, processed in order.
 # DOC-02 and DOC-08 are identical copies: whichever is processed first is paid.
@@ -31,18 +29,10 @@ EXPECTED = {
 }
 
 
-def prepared_reading(file_name: str) -> ExtractionResult | None:
-    """The reading bundled for a sample document, so the samples run without a model."""
-    for sample in json.loads(SAMPLES_FILE.read_text(encoding="utf-8")):
-        if sample["file_name"] == file_name:
-            return ExtractionResult.model_validate(sample["extraction"])
-    return None
-
-
 def extract_cached(path: Path, use_cache: bool) -> tuple[ExtractionResult, bool]:
     """Extract a document. The samples use their prepared reading and other documents a saved
-    result when there is one; --no-cache calls the model for every file."""
-    if use_cache and (prepared := prepared_reading(path.name)) is not None:
+    result when there is one; --no-cache calls the real model for every file."""
+    if use_cache and (prepared := sample_reading(path)) is not None:
         return prepared, True
     cache_file = CACHE_DIR / f"{path.name}.json"
     if use_cache and cache_file.exists():

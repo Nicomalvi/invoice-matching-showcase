@@ -22,12 +22,8 @@ services:
         fromDatabase:
           name: invoice-matching-db
           property: connectionString
-      - key: AZURE_OPENAI_API_KEY
-        sync: false
-      - key: AZURE_OPENAI_MODEL
-        sync: false
-      - key: AZURE_OPENAI_ENDPOINT
-        sync: false
+      - key: EXTRACTOR        # the simulated model; "azure" also needs the AZURE_OPENAI_* settings
+        value: samples
       - key: INTAKE_PASSWORD
         sync: false
       - key: ANALYST_PASSWORD
